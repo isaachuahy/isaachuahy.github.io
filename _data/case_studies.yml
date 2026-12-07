@@ -32,6 +32,17 @@
       url: https://github.com/isaachuahy/david#demo
       text: "Watch the demo & view repository"
 
+- slug: tiktalk
+  title: "TikTalk"
+  image: images/tiktalk.png
+  image_alt: "Describe a small decision that changed your day. What did you choose, why did it matter, and what would you do differently now?"
+  hook: "Practice speaking off the cuff with a random prompt."
+  summary: "I built TikTalk around an arcade-style reel. Press Insert coin to spin the reel, then Stop to pick a topic. The prompt stays on screen while you speak."
+  evidence:
+    - label: Application
+      url: https://tiktalk.isaachua.com
+      text: "Try TikTalk"
+
 - slug: AdReady AI
   title: "AdReady AI"
   eyebrow: Completed project
