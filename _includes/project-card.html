@@ -4,7 +4,7 @@
 {% assign case_study = site.pages | where: "project_slug", project.slug | first %}
 <article class="project" id="{{ project_id }}" aria-labelledby="{{ project_id }}-title">
   <a class="project-cover" href="{{ destination.url | escape }}" aria-labelledby="{{ project_id }}-title" title="{{ destination.text | escape }}">
-    <img class="project-image{% if project.image_style %} {{ project.image_style }}{% endif %}" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}"{% if include.position > 2 %} loading="lazy"{% endif %}>
+    <img class="project-image{% if project.image_style %} {{ project.image_style }}{% endif %}" src="{{ project.image | relative_url }}" width="1000" height="500" alt="{{ project.image_alt | escape }}"{% if include.position > 2 %} loading="lazy"{% endif %}>
     <h3 class="project-title" id="{{ project_id }}-title">{{ project.title | escape }} <span class="project-arrow" aria-hidden="true">↗</span></h3>
   </a>
   <p class="project-hook">{{ project.hook | escape }}</p>

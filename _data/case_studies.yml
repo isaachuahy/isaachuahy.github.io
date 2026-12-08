@@ -3,9 +3,9 @@
   eyebrow: Featured system
   status: In active use
   group: current
-  image: images/davidpic.png
+  image: images/davidpic-1000.webp
   image_alt: "Illustration of King David with a harp"
-  hook: "I plan my week in Telegram. If David suggests moving a meeting, I get the final say."
+  hook: "My Muse before Meta Muse - VPS hosted executive assistant with goals, preferences and calendar context and tooling."
   summary: "David reads my Google Calendar and uses summaries its synthesisers write after our planning sessions. It also draws on my long-term goals and the background I’ve shared over time. I [approve calendar changes in Telegram][case-study] before David applies them. David runs on AWS Lightsail."
   problem: Planning & scheduling breaks when goals live in one place, the calendar lives somewhere else, and daily decisions happen under pressure. Enterprise & common solutions like Motion or TrevorAI conduct planning & scheduling with algorithms and un-intuitive decision-making that don't reflect the reality of human workflows. David exists to keep all these layers in conversation and understands how you work.
   system_built:
@@ -37,9 +37,9 @@
 
 - slug: tiktalk
   title: "TikTalk"
-  image: images/tiktalk.png
+  image: images/tiktalk-540.webp
   image_alt: "Describe a small decision that changed your day. What did you choose, why did it matter, and what would you do differently now?"
-  hook: "Practice speaking off the cuff with a random prompt."
+  hook: "A speaking drill that picks a prompt for you on an arcade reel."
   summary: "I built TikTalk around an arcade-style reel. Press Insert coin to spin the reel, then Stop to pick a topic. The prompt stays on screen while you speak."
   evidence:
     - label: Application
@@ -51,10 +51,10 @@
   eyebrow: Completed project
   status: Completed MVP & handed off
   group: past
-  image: images/adready_ai_logo.jpeg
+  image: images/adready-ai-logo-200.webp
   image_alt: "AdReady AI logo"
   image_style: contain
-  hook: "I led engineering on a tool for reviewing video ads before launch. We split media processing from inference to keep reviews responsive."
+  hook: "Video ad review before launch, with media processing and model inference running separately."
   summary: "At PM Accelerator, I wanted brands to be able to review ads without slow media work holding up inference. We ran edge inference and media processing as separate services. That gave us two services to operate, but we could manage each workload separately. We handed off the MVP."
   system_built:
     - Multimodal media data ingestion and storage
@@ -80,10 +80,10 @@
   eyebrow: Ongoing project
   status: Development paused by founders
   group: past
-  image: images/snowpea.png
+  image: images/snowpea-1000.webp
   image_alt: "Snowpea booking website"
   image_style: top
-  hook: "Book with nail and lash artists who work from home."
+  hook: "Bookings and Stripe payments for independent nail and lash artists."
   summary: "I worked on bookings and payments so customers could book with independent artists and get a clear confirmation. Snowpea used Stripe for payments."
   problem: NDA
   system_built:
@@ -111,10 +111,10 @@
   eyebrow: Completed project
   status: Completed
   group: past
-  image: images/MLMonitorDashboard.png
+  image: images/ml-monitor-dashboard-1000.webp
   image_alt: "Monitoring dashboard showing accuracy and F1 score over time"
   image_style: top
-  hook: "The model shipped. How do I know it still works?"
+  hook: "A FastAPI service and Streamlit dashboard for tracking input drift, accuracy, and F1."
   summary: "I built a FastAPI service and a Streamlit dashboard to track what happens after deployment. I use a KS test to flag changes in the input data without waiting for labels. I [track accuracy and F1 separately from drift][case-study] because drift alone can’t tell me whether predictions got worse."
   problem: Production ML models can degrade after deployment when input data shifts, performance changes, or teams lack a clear view into model health.
   system_built:
@@ -146,9 +146,9 @@
   eyebrow: Completed project
   status: Completed
   group: past
-  image: images/CocoaFuturesModel.png
+  image: images/cocoa-futures-model-1000.webp
   image_alt: "Illustration of a cocoa pod and a rising price chart"
-  hook: "Three ways to forecast cocoa prices. Which one held up?"
+  hook: "A backtest of ARIMA-GARCH, ETS, and VARX on historical cocoa prices."
   summary: "I compared ARIMA-GARCH, ETS and VARX on historical cocoa prices. The [VARX backtest][case-study] used observed consumer prices and exchange rates from the forecast period, so its result depends on knowing those inputs."
   problem: Commodity price forecasting requires comparing model families under realistic back-testing instead of relying on a single preferred method.
   system_built:
@@ -177,10 +177,10 @@
   eyebrow: Completed project
   status: Completed
   group: past
-  image: images/VisualMAE_DISTILLED.png
+  image: images/visual-mae-distilled-1000.webp
   image_alt: "Diagram showing how a model reconstructs masked patches of an image"
   image_style: contain
-  hook: "What can a model learn from the parts of an image it can’t see?"
+  hook: "A writeup on how vision transformers learn to reconstruct missing image patches."
   summary: "I wrote this to understand how transformers and autoencoders fit together. I started with masked image reconstruction and followed the connections to visual classification and teacher–student training."
   problem: Modern representation learning methods are powerful but easy to treat as isolated techniques without understanding how their assumptions and training objectives differ.
   system_built:
