@@ -33,29 +33,7 @@ image:
   <h2 class="section-title" id="work-title">Selected work</h2>
   <div class="project-grid">
     {% for project in site.data.case_studies %}
-    {% assign project_id = project.slug | slugify %}
-    {% assign case_study = site.pages | where: "project_slug", project.slug | first %}
-    <details class="project" id="{{ project_id }}">
-      <summary aria-labelledby="{{ project_id }}-title" aria-describedby="{{ project_id }}-hook">
-        <img class="project-image{% if project.image_style %} {{ project.image_style }}{% endif %}" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
-        <span class="project-label">
-          <span class="project-title" id="{{ project_id }}-title">{{ project.title | escape }}</span>
-          <span class="toggle" aria-hidden="true"></span>
-        </span>
-        <span class="project-hook" id="{{ project_id }}-hook">{{ project.hook | escape }}</span>
-      </summary>
-      <div class="project-detail">
-        {% capture summary_markdown %}{{ project.summary }}
-
-{% if case_study %}[case-study]: {{ case_study.url | relative_url }}{% endif %}{% endcapture %}
-      {{ summary_markdown | markdownify }}
-        <div class="project-links">
-          {% for evidence in project.evidence %}
-          <a href="{{ evidence.url | escape }}">{{ evidence.text | escape }}</a>
-          {% endfor %}
-        </div>
-      </div>
-    </details>
+    {% include project-card.html project=project position=forloop.index %}
     {% endfor %}
   </div>
 </section>
@@ -71,3 +49,5 @@ image:
   <h2 class="section-title" id="writing-title">Writing</h2>
   {% include writing-list.html limit="3" %}
 </section>
+
+<script defer src="{{ '/js/project-cards.js' | relative_url }}"></script>

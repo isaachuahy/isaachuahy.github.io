@@ -1,0 +1,23 @@
+{% assign project = include.project %}
+{% assign project_id = project.slug | slugify %}
+{% assign destination = project.evidence | first %}
+{% assign case_study = site.pages | where: "project_slug", project.slug | first %}
+<article class="project" id="{{ project_id }}" aria-labelledby="{{ project_id }}-title">
+  <a class="project-cover" href="{{ destination.url | escape }}" aria-labelledby="{{ project_id }}-title" title="{{ destination.text | escape }}">
+    <img class="project-image{% if project.image_style %} {{ project.image_style }}{% endif %}" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}"{% if include.position > 2 %} loading="lazy"{% endif %}>
+    <h3 class="project-title" id="{{ project_id }}-title">{{ project.title | escape }} <span class="project-arrow" aria-hidden="true">↗</span></h3>
+  </a>
+  <p class="project-hook">{{ project.hook | escape }}</p>
+  <details class="project-disclosure">
+    <summary aria-labelledby="{{ project_id }}-details {{ project_id }}-title"><span id="{{ project_id }}-details">Details</span></summary>
+    <div class="project-detail">
+      {% capture summary_markdown %}{{ project.summary }}
+
+{% if case_study %}[case-study]: {{ case_study.url | relative_url }}{% endif %}{% endcapture %}
+      {{ summary_markdown | markdownify }}
+      {% for evidence in project.evidence offset:1 %}
+      <a href="{{ evidence.url | escape }}">{{ evidence.text | escape }}</a>
+      {% endfor %}
+    </div>
+  </details>
+</article>

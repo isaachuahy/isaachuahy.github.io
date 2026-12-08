@@ -29,8 +29,11 @@
     - Backblaze B2
   evidence:
     - label: Repository
+      url: https://github.com/isaachuahy/david
+      text: "David on GitHub"
+    - label: Demo
       url: https://github.com/isaachuahy/david#demo
-      text: "Watch the demo & view repository"
+      text: "Watch the demo"
 
 - slug: tiktalk
   title: "TikTalk"
