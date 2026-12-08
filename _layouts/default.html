@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
-  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  {% seo %}
+  {% feed_meta %}
   <link rel="icon" type="image/jpeg" href="{{ '/images/ISAAC_HUA_PICTURE_CROPPED.jpg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
 </head>
@@ -14,11 +14,7 @@
     <nav aria-label="Main">
       <a href="{{ '/#projects' | relative_url }}">Work</a>
       <a href="{{ '/#about' | relative_url }}">About</a>
-      {% if page.url == '/' %}
-      <a href="#writing">Writing</a>
-      {% else %}
       <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Writing</a>
-      {% endif %}
     </nav>
   </header>
 

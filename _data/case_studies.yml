@@ -6,7 +6,7 @@
   image: images/davidpic.png
   image_alt: "Illustration of King David with a harp"
   hook: "I plan my week in Telegram. If David suggests moving a meeting, I get the final say."
-  summary: "David reads my Google Calendar and uses summaries its synthesisers write after our planning sessions. It also draws on my long-term goals and the background I’ve shared over time. I approve calendar changes in Telegram before David applies them. David runs on AWS Lightsail."
+  summary: "David reads my Google Calendar and uses summaries its synthesisers write after our planning sessions. It also draws on my long-term goals and the background I’ve shared over time. I [approve calendar changes in Telegram][case-study] before David applies them. David runs on AWS Lightsail."
   problem: Planning & scheduling breaks when goals live in one place, the calendar lives somewhere else, and daily decisions happen under pressure. Enterprise & common solutions like Motion or TrevorAI conduct planning & scheduling with algorithms and un-intuitive decision-making that don't reflect the reality of human workflows. David exists to keep all these layers in conversation and understands how you work.
   system_built:
     - Telegram conversational interface and context management
@@ -112,7 +112,7 @@
   image_alt: "Monitoring dashboard showing accuracy and F1 score over time"
   image_style: top
   hook: "The model shipped. How do I know it still works?"
-  summary: "I built a FastAPI service and a Streamlit dashboard to track what happens after deployment. I use a KS test to flag changes in the input data without waiting for labels. I track accuracy and F1 separately because drift alone can’t tell me whether predictions got worse."
+  summary: "I built a FastAPI service and a Streamlit dashboard to track what happens after deployment. I use a KS test to flag changes in the input data without waiting for labels. I [track accuracy and F1 separately from drift][case-study] because drift alone can’t tell me whether predictions got worse."
   problem: Production ML models can degrade after deployment when input data shifts, performance changes, or teams lack a clear view into model health.
   system_built:
     - FastAPI inference service
@@ -139,14 +139,14 @@
       text: "ML Model Monitoring on GitHub"
 
 - slug: cocoa-futures
-  title: "Cocoa Futures Price Modelling"
+  title: "Cocoa Price Forecasting"
   eyebrow: Completed project
   status: Completed
   group: past
   image: images/CocoaFuturesModel.png
   image_alt: "Illustration of a cocoa pod and a rising price chart"
   hook: "Three ways to forecast cocoa prices. Which one held up?"
-  summary: "I backtested ARIMA-GARCH, ETS and VARX on historical cocoa futures prices. VARX held up best in the comparison. The scripts let me rerun the evaluation when I changed a model."
+  summary: "I compared ARIMA-GARCH, ETS and VARX on historical cocoa prices. The [VARX backtest][case-study] used observed consumer prices and exchange rates from the forecast period, so its result depends on knowing those inputs."
   problem: Commodity price forecasting requires comparing model families under realistic back-testing instead of relying on a single preferred method.
   system_built:
     - Comparative forecasting workflow
@@ -156,7 +156,7 @@
     - Forecast accuracy comparison
   technical_decisions:
     # Compact project rows surface the first decision, so model selection evidence comes first.
-    - Selected VARX through comparative back-testing rather than model familiarity.
+    - Checked which economic inputs the VARX forecast assumes are available.
     - Used scripted fitting and back-testing so evaluation could be repeated and extended.
   stack:
     - R

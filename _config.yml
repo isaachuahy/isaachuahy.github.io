@@ -1,9 +1,23 @@
 title: "Isaac Hua"
-description: "Applied AI, data systems, product engineering, and writing by Isaac Hua."
+tagline: "Applied AI and data systems"
+description: "Isaac Hua builds applied AI and data systems. Explore his work in calendar automation, machine learning monitoring, and forecasting, and read his essays on learning."
 baseurl: ""
-url: "https://isaachuahy.github.io"
+url: "https://isaachua.com"
+author:
+  name: "Isaac Hua"
+  url: "https://isaachua.com/"
+  links:
+    - https://github.com/isaachuahy
+    - https://www.linkedin.com/in/isaachua/
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
 collections:
   posts:
     output: true

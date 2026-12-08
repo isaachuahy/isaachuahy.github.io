@@ -1,0 +1,14 @@
+---
+layout: default
+---
+
+<article class="page reading">
+  <header class="page-header">
+    <h1>{{ page.title | escape }}</h1>
+    {% include byline.html %}
+  </header>
+  <div class="article-body">
+    {{ content }}
+  </div>
+  <a class="article-back" href="{{ '/' | relative_url }}#{{ page.project_slug | escape }}">Back to selected work</a>
+</article>

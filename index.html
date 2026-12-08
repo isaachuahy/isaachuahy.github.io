@@ -1,10 +1,28 @@
 ---
 layout: default
+image:
+  path: /images/ISAAC_HUA_PICTURE_CROPPED.jpg
+  alt: Portrait of Isaac Hua
 ---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ site.author.url | jsonify }},
+    "image": {{ page.image.path | absolute_url | jsonify }},
+    "sameAs": {{ site.author.links | jsonify }}
+  }
+}
+</script>
 
 <section class="opening reading" id="hero" aria-labelledby="intro">
   <img class="portrait" src="{{ '/images/ISAAC_HUA_PICTURE_CROPPED.jpg' | relative_url }}" alt="Portrait of Isaac Hua">
-  <h1 id="intro">Hi, I’m Isaac.</h1>
+  <h1 id="intro">Isaac Hua</h1>
   <p class="tagline">Builder of data, ML and AI systems.</p>
   <p>I do applied AI while keeping product, UX, effectiveness and production environments at the forefront.</p>
   <p>I define evals and success criteria, then experiment.</p>
@@ -16,7 +34,8 @@ layout: default
   <div class="project-grid">
     {% for project in site.data.case_studies %}
     {% assign project_id = project.slug | slugify %}
-    <details class="project">
+    {% assign case_study = site.pages | where: "project_slug", project.slug | first %}
+    <details class="project" id="{{ project_id }}">
       <summary aria-labelledby="{{ project_id }}-title" aria-describedby="{{ project_id }}-hook">
         <img class="project-image{% if project.image_style %} {{ project.image_style }}{% endif %}" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
         <span class="project-label">
@@ -26,7 +45,10 @@ layout: default
         <span class="project-hook" id="{{ project_id }}-hook">{{ project.hook | escape }}</span>
       </summary>
       <div class="project-detail">
-        <p>{{ project.summary | escape }}</p>
+        {% capture summary_markdown %}{{ project.summary }}
+
+{% if case_study %}[case-study]: {{ case_study.url | relative_url }}{% endif %}{% endcapture %}
+      {{ summary_markdown | markdownify }}
         <div class="project-links">
           {% for evidence in project.evidence %}
           <a href="{{ evidence.url | escape }}">{{ evidence.text | escape }}</a>
@@ -48,7 +70,4 @@ layout: default
 <section class="writing reading" id="writing" aria-labelledby="writing-title">
   <h2 class="section-title" id="writing-title">Writing</h2>
   {% include writing-list.html limit="3" %}
-  {% if site.posts.size > 3 %}
-  <a class="writing-archive" href="{{ '/blog/' | relative_url }}">All writing</a>
-  {% endif %}
 </section>
