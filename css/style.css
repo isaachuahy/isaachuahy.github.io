@@ -214,8 +214,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .about-slide p { line-height: 1.45; }
-.about-slide :is(h3, p) { opacity: clamp(0, 1 - var(--distance, 0) * 2, 1); }
-.about-slides[data-ready] .about-slide:not([data-current]) .about-print { cursor: pointer; }
+.about-slide :is(h3, p) { opacity: calc(1 - var(--distance, 0) * .38); }
+.about-slides[data-ready] .about-slide:not([data-current]) { cursor: pointer; }
 
 .about-controls:not([hidden]) {
   display: flex;
