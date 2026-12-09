@@ -214,6 +214,8 @@ a:hover { text-decoration-thickness: 2px; }
   object-fit: cover;
 }
 
+.about-slide img.contain { object-fit: contain; background: #201e1f; }
+
 .about-slide h3 {
   margin: 1.15rem 0 .35rem;
   font: 600 clamp(1.5rem, 4.5vw, 2.15rem) / 1.1 Georgia, serif;

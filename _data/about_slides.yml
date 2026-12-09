@@ -17,3 +17,10 @@
   image: /images/breakthrough-t1d.webp
   image_small: /images/breakthrough-t1d-560.webp
   alt: Isaac riding a stationary bike at the Breakthrough T1D fundraiser.
+
+- title: Spotify Wrapped 2026
+  description: "I’ll have you know top 0.5% fan of SZA, and I listen to a LOT of BUNT and Gryffin"
+  image: /images/spotify-wrapped-2026.webp
+  image_small: /images/spotify-wrapped-2026-560.webp
+  image_fit: contain
+  alt: Isaac’s Spotify Wrapped lists SZA as his top artist, DtMF as his top song, 49,324 minutes listened, and Future Bass as his top genre.
