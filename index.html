@@ -42,6 +42,27 @@ image:
   <p>I studied math, stats, economics and finance at University of Toronto.<br>
     I’ve done data work and analytics engineering at Dayforce and The BRIDGE, and AI engineering at PM Accelerator (AdReady AI &amp; YourVillage).</p>
   <p id="approach">If you’re putting agents &amp; AI into everything while ignoring engineering + data principles, just to call yourself “AI-enabled” and “transformed”, I am <strong>NOT</strong> your guy.</p>
+  {% assign slide_count = site.data.about_slides | size %}
+  {% if slide_count > 0 %}
+  <div class="about-slides" id="about-slides"{% if slide_count > 1 %} role="region" aria-label="Personal stories" tabindex="0"{% endif %}>
+    {% for slide in site.data.about_slides %}
+    <article class="about-slide">
+      {% if slide.image and slide.image != empty %}
+      <img src="{{ slide.image | relative_url | escape }}" alt="{{ slide.alt | escape }}" loading="lazy">
+      {% endif %}
+      <h3>{{ slide.title | escape }}</h3>
+      <p>{{ slide.description | escape }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% if slide_count > 1 %}
+  <div class="about-controls" hidden>
+    <button type="button" aria-controls="about-slides" aria-label="Previous slide">&larr;</button>
+    <button type="button" aria-controls="about-slides" aria-label="Next slide">&rarr;</button>
+  </div>
+  <script defer src="{{ '/js/about-slides.js' | relative_url }}"></script>
+  {% endif %}
+  {% endif %}
 </section>
 
 <section class="writing reading" id="writing" aria-labelledby="writing-title">

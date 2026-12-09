@@ -161,6 +161,50 @@ a:hover { text-decoration-thickness: 2px; }
 .project-detail > a { display: inline-block; margin-top: .5rem; }
 
 .about { margin-top: clamp(3rem, 7vw, 5.5rem); }
+
+.about-slides {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.about-slide {
+  flex: 0 0 90%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  scroll-snap-align: start;
+}
+
+.about-slide:only-child { flex-basis: 100%; }
+.about-slide img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: .6rem;
+  margin-bottom: .75rem;
+}
+
+.about-slide h3 { margin: 0 0 .25rem; font-size: 1.125rem; }
+.about-controls:not([hidden]) { display: flex; gap: .5rem; margin-top: .75rem; }
+.about-controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.about-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-slides { scroll-behavior: smooth; }
+}
+
 .writing { margin-top: 2rem; }
 .writing .section-title { margin-bottom: .65rem; }
 
