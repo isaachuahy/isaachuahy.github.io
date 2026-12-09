@@ -60,8 +60,8 @@ image:
   {% if slide_count > 1 %}
   <div class="about-controls" hidden>
     <button type="button" aria-controls="about-slides" aria-label="Previous slide">&larr;</button>
-    <span class="about-position" role="status" aria-atomic="true"></span>
     <button type="button" aria-controls="about-slides" aria-label="Next slide">&rarr;</button>
+    <span class="visually-hidden" role="status" aria-atomic="true"></span>
   </div>
   <script defer src="{{ '/js/about-slides.js' | relative_url }}"></script>
   {% endif %}

@@ -2,7 +2,7 @@
   const track = document.querySelector('#about-slides');
   const controls = document.querySelector('.about-controls');
   const [previous, next] = controls.querySelectorAll('button');
-  const position = controls.querySelector('.about-position');
+  const status = controls.querySelector('[role="status"]');
   const slides = Array.from(track.children);
 
   // Two previews at each end keep both neighbours visible while crossing the seam.
@@ -40,8 +40,8 @@
       slide.style.setProperty('--distance', Math.abs(side));
       slide.toggleAttribute('data-current', index === current);
     });
-    const label = 'Slide ' + (storyIndex() + 1) + ' of ' + slides.length;
-    if (position.textContent !== label) position.textContent = label;
+    const title = slides[storyIndex()].querySelector('h3').textContent;
+    if (status.textContent !== title) status.textContent = title;
   }
 
   function storyIndex() {
