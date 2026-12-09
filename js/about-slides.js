@@ -22,6 +22,21 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = leading.length;
   let settleTimer;
+  let drag = null;
+  let ignoreClick = false;
+
+  function slideStep() {
+    return prints[1].offsetLeft - prints[0].offsetLeft;
+  }
+
+  function progress() {
+    const midpoint = track.scrollLeft + track.clientWidth / 2;
+    return (midpoint - prints[0].offsetLeft - prints[0].offsetWidth / 2) / slideStep();
+  }
+
+  function nearest(value) {
+    return Math.max(0, Math.min(prints.length - 1, Math.round(value)));
+  }
 
   function center(index, animate = false) {
     const slide = prints[index];
@@ -30,12 +45,10 @@
   }
 
   function update() {
-    const step = prints[1].offsetLeft - prints[0].offsetLeft;
-    const midpoint = track.scrollLeft + track.clientWidth / 2;
-    const progress = (midpoint - prints[0].offsetLeft - prints[0].offsetWidth / 2) / step;
-    current = Math.max(0, Math.min(prints.length - 1, Math.round(progress)));
+    const location = progress();
+    current = nearest(location);
     prints.forEach((slide, index) => {
-      const side = Math.max(-1, Math.min(1, index - progress));
+      const side = Math.max(-1, Math.min(1, index - location));
       slide.style.setProperty('--side', side);
       slide.style.setProperty('--distance', Math.abs(side));
       slide.toggleAttribute('data-current', index === current);
@@ -49,11 +62,58 @@
   }
 
   function settle() {
-    if (current < leading.length || current >= leading.length + slides.length) {
-      center(leading.length + storyIndex());
+    if (drag) return;
+    const index = leading.length + storyIndex();
+    const wasPanning = track.hasAttribute('data-panning');
+    track.removeAttribute('data-panning');
+    if (wasPanning || current !== index) {
+      center(index);
       update();
     }
   }
+
+  track.addEventListener('pointerdown', event => {
+    ignoreClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    clearTimeout(settleTimer);
+    const left = track.scrollLeft;
+    const at = progress();
+    if (Math.abs(at - nearest(at)) * slideStep() > 1) {
+      track.dataset.panning = '';
+      track.scrollTo({ left, behavior: 'instant' });
+    }
+    drag = { id: event.pointerId, start: event.clientX, left, x: event.clientX, time: event.timeStamp, speed: 0 };
+    event.target.setPointerCapture(event.pointerId);
+  });
+
+  track.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id) return;
+    const delta = drag.start - event.clientX;
+    if (!track.hasAttribute('data-dragging') && Math.abs(delta) < 4) return;
+    track.dataset.panning = '';
+    track.dataset.dragging = '';
+    drag.speed = (drag.x - event.clientX) / Math.max(1, event.timeStamp - drag.time);
+    drag.x = event.clientX;
+    drag.time = event.timeStamp;
+    track.scrollLeft = drag.left + delta;
+  });
+
+  function release(event) {
+    if (event.pointerId !== drag?.id) return;
+    ignoreClick = track.hasAttribute('data-dragging');
+    // A flick can tip the snap toward the next slide; pausing before release removes that momentum.
+    const speed = event.type === 'pointerup' && event.timeStamp - drag.time < 90 ? drag.speed : 0;
+    const coast = Math.max(-.5, Math.min(.5, speed * 140 / slideStep()));
+    drag = null;
+    if (!ignoreClick && !track.hasAttribute('data-panning')) return;
+    track.removeAttribute('data-dragging');
+    center(nearest(progress() + coast), true);
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 160);
+  }
+
+  track.addEventListener('pointerup', release);
+  track.addEventListener('lostpointercapture', release);
 
   function move(direction) {
     // Choose the next centre from the displayed position, even during a reversal.
@@ -73,6 +133,7 @@
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
   track.addEventListener('click', event => {
+    if (ignoreClick) return;
     const index = prints.indexOf(event.target.closest('.about-slide'));
     if (index >= 0 && index !== current) center(index, true);
   });

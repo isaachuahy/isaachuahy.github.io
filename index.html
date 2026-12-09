@@ -47,13 +47,15 @@ image:
   <div class="about-slides" id="about-slides"{% if slide_count > 1 %} role="region" aria-label="Personal stories" aria-roledescription="carousel" tabindex="0"{% endif %}>
     {% for slide in site.data.about_slides %}
     <article class="about-slide" id="{{ slide.title | slugify }}" aria-labelledby="{{ slide.title | slugify }}-title">
-      {% if slide.image and slide.image != empty %}
-      <div class="about-print">
-        <img src="{{ slide.image | relative_url | escape }}" alt="{{ slide.alt | escape }}" loading="lazy">
+      <div class="about-slide-body">
+        {% if slide.image and slide.image != empty %}
+        <div class="about-print">
+          <img src="{{ slide.image | relative_url | escape }}" alt="{{ slide.alt | escape }}" loading="lazy" draggable="false">
+        </div>
+        {% endif %}
+        <h3 id="{{ slide.title | slugify }}-title">{{ slide.title | escape }}</h3>
+        <p>{{ slide.description | escape }}</p>
       </div>
-      {% endif %}
-      <h3 id="{{ slide.title | slugify }}-title">{{ slide.title | escape }}</h3>
-      <p>{{ slide.description | escape }}</p>
     </article>
     {% endfor %}
   </div>

@@ -177,7 +177,9 @@ a:hover { text-decoration-thickness: 2px; }
   scroll-snap-type: x mandatory;
 }
 
-.about-slides[data-ready] { scrollbar-width: none; }
+.about-slides[data-ready] { scrollbar-width: none; cursor: grab; }
+.about-slides[data-panning] { scroll-snap-type: none; user-select: none; }
+.about-slides[data-dragging] { cursor: grabbing; }
 .about-slides[data-ready]::-webkit-scrollbar { display: none; }
 
 .about-slide {
@@ -191,14 +193,18 @@ a:hover { text-decoration-thickness: 2px; }
 .about-slide:first-child { margin-inline-start: calc((100% - var(--print-width)) / 2); }
 .about-slide:last-child { margin-inline-end: calc((100% - var(--print-width)) / 2); }
 
+.about-slide-body {
+  transform-origin: 50% 40%;
+  transform: rotate(calc(var(--side, 0) * 4deg)) scale(calc(1 - var(--distance, 0) * .15));
+  opacity: calc(1 - var(--distance, 0) * .6);
+}
+
 .about-print {
   padding: clamp(.35rem, 1vw, .6rem);
   background: #fffefa;
   border: 1px solid #e4ded4;
   border-radius: .2rem;
   box-shadow: 0 .3rem .8rem #3927121c;
-  transform: rotate(calc(var(--side, 0) * 5deg)) scale(calc(1 - var(--distance, 0) * .16));
-  opacity: calc(1 - var(--distance, 0) * .48);
 }
 
 .about-slide img {
@@ -214,8 +220,6 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .about-slide p { line-height: 1.45; }
-.about-slide :is(h3, p) { opacity: calc(1 - var(--distance, 0) * .38); }
-.about-slides[data-ready] .about-slide:not([data-current]) { cursor: pointer; }
 
 .about-controls:not([hidden]) {
   display: flex;
@@ -252,7 +256,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .about-slide[data-current] .about-print:hover { animation: print-shake 420ms ease-out; }
+  .about-slides:not([data-panning]) .about-slide[data-current] .about-slide-body:has(.about-print:hover) {
+    animation: print-shake 420ms ease-out;
+  }
 }
 
 @keyframes print-shake {
@@ -262,7 +268,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-print { transform: none; }
+  .about-slide-body { transform: none; }
 }
 
 .writing { margin-top: 2rem; }
