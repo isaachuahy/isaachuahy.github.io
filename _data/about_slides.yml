@@ -1,14 +1,17 @@
 - title: Doing stand-up
   description: "A side-quest I did in Summer 2026 - I'm a very situational comedy kind of person"
   image: /images/stand-up-comedy.webp
+  image_small: /images/stand-up-comedy-560.webp
   alt: Isaac Hua holding a microphone on a red-lit comedy stage.
 
 - title: Japanese speech contest
   description: "A side-quest to speak publicly in Japanese"
   image: /images/japanese-speech-contest.webp
+  image_small: /images/japanese-speech-contest-560.webp
   alt: Isaac speaking beneath the projected title of his Japanese speech, “Listen to Your Inner Voice.”
 
 - title: Breakthrough T1D
   description: "Raised $397 CAD towards curing Type 1 Diabetes, blasting the goal by 199%"
   image: /images/breakthrough-t1d.webp
+  image_small: /images/breakthrough-t1d-560.webp
   alt: Isaac riding a stationary bike at the Breakthrough T1D fundraiser.

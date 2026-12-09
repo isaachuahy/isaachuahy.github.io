@@ -20,18 +20,21 @@
   track.append(...slides.slice(0, 2).map(preview));
   const prints = Array.from(track.children);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = leading.length;
-  let settleTimer;
+  let current = -1;
+  let origin;
+  let step;
+  const sides = [];
   let drag = null;
   let ignoreClick = false;
 
-  function slideStep() {
-    return prints[1].offsetLeft - prints[0].offsetLeft;
+  function measure() {
+    const first = prints[0].getBoundingClientRect();
+    step = prints[1].getBoundingClientRect().left - first.left;
+    origin = first.left - track.getBoundingClientRect().left + track.scrollLeft + (first.width - track.clientWidth) / 2;
   }
 
   function progress() {
-    const midpoint = track.scrollLeft + track.clientWidth / 2;
-    return (midpoint - prints[0].offsetLeft - prints[0].offsetWidth / 2) / slideStep();
+    return (track.scrollLeft - origin) / step;
   }
 
   function nearest(value) {
@@ -39,20 +42,24 @@
   }
 
   function center(index, animate = false) {
-    const slide = prints[index];
-    const left = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+    const left = origin + index * step;
     track.scrollTo({ left, behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant' });
   }
 
   function update() {
     const location = progress();
-    current = nearest(location);
     prints.forEach((slide, index) => {
       const side = Math.max(-1, Math.min(1, index - location));
+      if (sides[index] === side) return;
+      sides[index] = side;
       slide.style.setProperty('--side', side);
       slide.style.setProperty('--distance', Math.abs(side));
-      slide.toggleAttribute('data-current', index === current);
     });
+    const active = nearest(location);
+    if (active === current) return;
+    if (current >= 0) prints[current].removeAttribute('data-current');
+    current = active;
+    prints[current].setAttribute('data-current', '');
     const title = slides[storyIndex()].querySelector('h3').textContent;
     if (status.textContent !== title) status.textContent = title;
   }
@@ -62,7 +69,8 @@
   }
 
   function settle() {
-    if (drag) return;
+    if (drag || Math.abs(progress() - nearest(progress())) * step > 1) return;
+    update();
     const index = leading.length + storyIndex();
     const wasPanning = track.hasAttribute('data-panning');
     track.removeAttribute('data-panning');
@@ -75,10 +83,9 @@
   track.addEventListener('pointerdown', event => {
     ignoreClick = false;
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    clearTimeout(settleTimer);
     const left = track.scrollLeft;
     const at = progress();
-    if (Math.abs(at - nearest(at)) * slideStep() > 1) {
+    if (Math.abs(at - nearest(at)) * step > 1) {
       track.dataset.panning = '';
       track.scrollTo({ left, behavior: 'instant' });
     }
@@ -95,7 +102,12 @@
     drag.speed = (drag.x - event.clientX) / Math.max(1, event.timeStamp - drag.time);
     drag.x = event.clientX;
     drag.time = event.timeStamp;
-    track.scrollLeft = drag.left + delta;
+    // Keep the pointer attached to the same spot on the photo as the strip wraps.
+    const left = drag.left + delta;
+    const cycle = step * slides.length;
+    const turns = Math.floor((left - origin - (leading.length - .5) * step) / cycle);
+    drag.left -= turns * cycle;
+    track.scrollLeft = left - turns * cycle;
   });
 
   function release(event) {
@@ -103,13 +115,16 @@
     ignoreClick = track.hasAttribute('data-dragging');
     // A flick can tip the snap toward the next slide; pausing before release removes that momentum.
     const speed = event.type === 'pointerup' && event.timeStamp - drag.time < 90 ? drag.speed : 0;
-    const coast = Math.max(-.5, Math.min(.5, speed * 140 / slideStep()));
+    const coast = Math.max(-.5, Math.min(.5, speed * 140 / step));
     drag = null;
     if (!ignoreClick && !track.hasAttribute('data-panning')) return;
     track.removeAttribute('data-dragging');
-    center(nearest(progress() + coast), true);
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settle, 160);
+    const target = nearest(progress() + coast);
+    if (Math.abs(progress() - target) * step <= 1) {
+      settle();
+    } else {
+      center(target, true);
+    }
   }
 
   track.addEventListener('pointerup', release);
@@ -140,9 +155,17 @@
 
   track.addEventListener('scroll', () => {
     update();
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settle, 160);
-  });
+    if (current < leading.length || current >= leading.length + slides.length) settle();
+  }, { passive: true });
+  if ('onscrollend' in track) {
+    track.addEventListener('scrollend', settle);
+  } else {
+    let frame;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => { frame = requestAnimationFrame(settle); });
+    }, { passive: true });
+  }
   function linkedSlide() {
     return slides.indexOf(document.getElementById(location.hash.slice(1)));
   }
@@ -152,8 +175,9 @@
   });
 
   track.dataset.ready = '';
+  measure();
   center(leading.length + Math.max(0, linkedSlide()));
   update();
-  new ResizeObserver(update).observe(track);
+  new ResizeObserver(() => { measure(); update(); }).observe(track);
   controls.hidden = false;
 })();

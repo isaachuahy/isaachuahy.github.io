@@ -188,6 +188,7 @@ a:hover { text-decoration-thickness: 2px; }
   text-align: center;
   overflow-wrap: anywhere;
   scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 
 .about-slide:first-child { margin-inline-start: calc((100% - var(--print-width)) / 2); }
