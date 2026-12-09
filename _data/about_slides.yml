@@ -1,11 +1,13 @@
-- title: Doing stand-up
-  description: "A side-quest I did in Summer 2026 - I'm a very situational comedy kind of person"
+- title: Standup comedy
+  id: doing-stand-up
+  description: "Summer 2026 side quest @ Corner Comedy Club"
   image: /images/stand-up-comedy.webp
   image_small: /images/stand-up-comedy-560.webp
   alt: Isaac Hua holding a microphone on a red-lit comedy stage.
 
-- title: Japanese speech contest
-  description: "A side-quest to speak publicly in Japanese"
+- title: Ontario Japanese Contest
+  id: japanese-speech-contest
+  description: "Public speaking contest I did to test my Japanese speech"
   image: /images/japanese-speech-contest.webp
   image_small: /images/japanese-speech-contest-560.webp
   alt: Isaac speaking beneath the projected title of his Japanese speech, “Listen to Your Inner Voice.”
