@@ -180,6 +180,12 @@ a:hover { text-decoration-thickness: 2px; }
   scroll-snap-type: x mandatory;
 }
 
+.about-slides:not([data-ready]) {
+  --print-width: min(80%, 21rem);
+}
+
+.about-slides:not([data-ready]) .about-slide p { font-size: 1rem; }
+
 .about-slides[data-ready] {
   --edge-fade: clamp(1rem, 4%, 2.75rem);
   mask-image: linear-gradient(to right, transparent, black var(--edge-fade), black calc(100% - var(--edge-fade)), transparent);
@@ -294,6 +300,11 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .about-slide-body { --preview-tilt: 0deg; }
+}
+
+@media (forced-colors: active), (prefers-contrast: more) {
+  .about-slides[data-ready] { mask-image: none; }
+  .about-slide:not([data-outer]) .about-slide-body { opacity: 1; }
 }
 
 .writing { margin-top: 2rem; }

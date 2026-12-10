@@ -53,8 +53,9 @@ image:
         <div class="about-print">
           <img src="{{ slide.image | relative_url | escape }}"
             {% if slide.image_fit == 'contain' %}class="contain"{% endif %}
-            {% if slide.image_small %}srcset="{{ slide.image_small | relative_url | escape }} 560w, {{ slide.image | relative_url | escape }} 800w"
-            sizes="(max-width: 65rem) 33vw, 336px"{% endif %}
+            {% if slide.image_widths %}{% assign stem = slide.image | remove: '.webp' | relative_url %}
+            srcset="{% for width in slide.image_widths %}{{ stem | escape }}-{{ width }}.webp {{ width }}w, {% endfor %}{{ slide.image | relative_url | escape }} 800w"
+            sizes="(min-width: 66rem) 320px, calc(34vw - 1.9rem)"{% endif %}
             alt="{{ slide.alt | escape }}" loading="lazy" decoding="async" draggable="false">
         </div>
         {% endif %}

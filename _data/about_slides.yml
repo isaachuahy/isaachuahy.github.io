@@ -2,31 +2,31 @@
   id: doing-stand-up
   description: "Summer 2026 side quest @ Corner Comedy Club"
   image: /images/stand-up-comedy.webp
-  image_small: /images/stand-up-comedy-560.webp
+  image_widths: [256, 384, 560]
   alt: Isaac Hua holding a microphone on a red-lit comedy stage.
 
 - title: Ontario Japanese Contest
   id: japanese-speech-contest
   description: "Public speaking contest I did to test my Japanese speech"
   image: /images/japanese-speech-contest.webp
-  image_small: /images/japanese-speech-contest-560.webp
+  image_widths: [256, 384, 560]
   alt: Isaac speaking beneath the projected title of his Japanese speech, “Listen to Your Inner Voice.”
 
 - title: Breakthrough T1D
   description: "Raised $397 CAD towards curing Type 1 Diabetes, blasting the goal by 199%"
   image: /images/breakthrough-t1d.webp
-  image_small: /images/breakthrough-t1d-560.webp
+  image_widths: [256, 384, 560]
   alt: Isaac riding a stationary bike at the Breakthrough T1D fundraiser.
 
 - title: Spotify Wrapped 2026
   description: "I’ll have you know top 0.5% fan of SZA, and I listen to a LOT of BUNT and Gryffin"
   image: /images/spotify-wrapped-2026.webp
-  image_small: /images/spotify-wrapped-2026-560.webp
+  image_widths: [256, 384, 560]
   image_fit: contain
   alt: Isaac’s Spotify Wrapped lists SZA as his top artist, DtMF as his top song, 49,324 minutes listened, and Future Bass as his top genre.
 
 - title: Corsi-Rosenthal Box
   description: "I built a high CADR air purifier with 4 MERV 13 filters - came in real handy when Toronto became #1 in worst air quality in summer 2026"
   image: /images/corsi-rosenthal-box.webp
-  image_small: /images/corsi-rosenthal-box-560.webp
+  image_widths: [256, 384, 560]
   alt: A white box fan taped on top of a cube of pleated air filters beside an apartment window.

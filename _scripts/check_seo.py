@@ -37,6 +37,9 @@ class Page(HTMLParser):
                 self.canonicals.append(attrs["href"])
         if tag == "img":
             self.assets.append(attrs["src"])
+            for candidate in attrs.get("srcset", "").split(","):
+                if candidate.strip():
+                    self.assets.append(candidate.split()[0])
         if tag == "meta" and attrs.get("name") == "description":
             self.descriptions.append(attrs["content"])
         if tag == "title" or (tag == "script" and attrs.get("type") == "application/ld+json"):

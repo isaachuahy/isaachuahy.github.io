@@ -1,5 +1,7 @@
 (() => {
   const track = document.querySelector('#about-slides');
+  // Leave the original stories readable if the stylesheet or scroll API is unavailable.
+  if (getComputedStyle(track).display !== 'flex' || typeof track.scrollTo !== 'function') return;
   const controls = document.querySelector('.about-controls');
   const [previous, next] = controls.querySelectorAll('button');
   const status = controls.querySelector('[role="status"]');
@@ -30,6 +32,27 @@
   let arrowTarget = null;
   let arrowFrame = 0;
   let ignoreClick = false;
+  let inView = false;
+
+  function retryOriginal(image) {
+    if (image instanceof HTMLImageElement && image.hasAttribute('srcset') && image.currentSrc !== image.src) {
+      image.removeAttribute('srcset');
+    }
+  }
+
+  track.addEventListener('error', event => retryOriginal(event.target), true);
+  for (const image of track.querySelectorAll('img')) {
+    if (image.complete && !image.naturalWidth) retryOriginal(image);
+  }
+
+  function loadVisiblePhotos() {
+    if (!inView || current < 0) return;
+    // Horizontal overflow can keep a lazy image waiting even as it moves into view.
+    for (const index of [current, current - 1, current + 1]) {
+      const image = prints[index]?.querySelector('img');
+      if (image) image.loading = 'eager';
+    }
+  }
 
   function measure() {
     const first = prints[0].getBoundingClientRect();
@@ -72,6 +95,7 @@
     if (current >= 0) prints[current].removeAttribute('data-current');
     current = active;
     prints[current].setAttribute('data-current', '');
+    loadVisiblePhotos();
     const title = slides[storyIndex()].querySelector('h3').textContent;
     if (status.textContent !== title) status.textContent = title;
   }
@@ -244,10 +268,30 @@
     }
   });
 
-  track.dataset.ready = '';
-  measure();
-  center(leading.length + Math.max(0, linkedSlide()));
-  update();
-  new ResizeObserver(() => { measure(); update(); }).observe(track);
-  controls.hidden = false;
+  function layout() {
+    if (!track.clientWidth) return;
+    const firstLayout = current < 0;
+    track.dataset.ready = '';
+    measure();
+    if (firstLayout) center(leading.length + Math.max(0, linkedSlide()));
+    update();
+    controls.hidden = false;
+  }
+
+  layout();
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(layout).observe(track);
+  } else {
+    window.addEventListener('resize', layout);
+  }
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && current >= 0) {
+        const focusedImage = prints[current].querySelector('img');
+        if (focusedImage) focusedImage.fetchPriority = 'high';
+      }
+      loadVisiblePhotos();
+    }, { rootMargin: '400px 0px' }).observe(track);
+  }
 })();
