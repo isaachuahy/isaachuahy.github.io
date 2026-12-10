@@ -30,3 +30,21 @@
   image: /images/corsi-rosenthal-box.webp
   image_widths: [256, 384, 560]
   alt: A white box fan taped on top of a cube of pleated air filters beside an apartment window.
+
+- title: Biking in Toronto
+  description: "Love biking and accessibility. Absolutely despise car-centric infrastructure. Please DM me if you align in my hatred"
+  image: /images/biking-in-toronto.webp
+  image_widths: [256, 384, 560]
+  alt: A biking selfie on a sunny Toronto street with a second rider just behind.
+
+- title: 225lb Bench
+  description: "I was a chud but kept going in myself. Now I want to motivate and help others to do the same"
+  image: /images/225lb-bench.webp
+  image_widths: [256, 384, 560]
+  alt: A lifter pressing a loaded barbell while a spotter holds his hands beneath the bar.
+
+- title: Hot Takes
+  description: "Presentation nights where I debated with friends on each of our hot takes. Depicted is my buddy proliphany with his"
+  image: /images/hot-takes.webp
+  image_widths: [256, 384, 560]
+  alt: A friend sitting beside a TV displaying his slide “Stop Using LinkedIn.”
