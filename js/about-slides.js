@@ -33,6 +33,7 @@
     const first = prints[0].getBoundingClientRect();
     step = prints[1].getBoundingClientRect().left - first.left;
     origin = first.left - track.getBoundingClientRect().left + track.scrollLeft + (first.width - track.clientWidth) / 2;
+    sides.fill(null);
   }
 
   function progress() {
@@ -51,11 +52,18 @@
   function update() {
     const location = progress();
     prints.forEach((slide, index) => {
-      const side = Math.max(-1, Math.min(1, index - location));
+      const side = Math.max(-2, Math.min(2, index - location));
       if (sides[index] === side) return;
       sides[index] = side;
-      slide.style.setProperty('--side', side);
-      slide.style.setProperty('--distance', Math.abs(side));
+      const slot = Math.max(-1, Math.min(1, side));
+      const distance = Math.abs(side);
+      const t = distance <= 1 ? distance : distance - 1;
+      const fade = t * t * (3 - 2 * t);
+      const opacity = distance <= 1 ? 1 - .6 * fade : .4 * (1 - fade);
+      slide.style.setProperty('--distance', Math.abs(slot));
+      slide.style.setProperty('--side', slot);
+      slide.style.setProperty('--preview-opacity', opacity);
+      slide.toggleAttribute('data-outer', distance > 1.5);
     });
     const active = nearest(location);
     if (active === current) return;

@@ -163,21 +163,33 @@ a:hover { text-decoration-thickness: 2px; }
 .about { margin-top: clamp(3rem, 7vw, 5.5rem); }
 
 .about-slides {
-  --print-width: clamp(14rem, 66vw, 21rem);
+  --slide-gap: clamp(.35rem, 2vw, 1.5rem);
+  /* One full print and two 85% previews, with room for the gaps and tilted corners. */
+  --print-width: min(21rem, calc((100% - 2 * var(--slide-gap) - 2rem) / 2.85));
   position: relative;
   display: flex;
   align-items: start;
-  gap: clamp(.65rem, 2vw, 1.5rem);
-  width: min(100vw - 1rem, 59rem);
+  gap: var(--slide-gap);
+  width: min(100vw - 1rem, 66rem);
   margin: 1rem 0 0 50%;
   transform: translateX(-50%);
-  padding-block: 1.75rem .5rem;
+  padding-block: 1.75rem 1.25rem;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
 }
 
-.about-slides[data-ready] { scrollbar-width: none; cursor: grab; touch-action: pan-y pinch-zoom; }
+.about-slides[data-ready] {
+  --edge-fade: clamp(1rem, 4%, 2.75rem);
+  mask-image: linear-gradient(to right, transparent, black var(--edge-fade), black calc(100% - var(--edge-fade)), transparent);
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Let the keyboard focus outline extend beyond the masked area. */
+.about-slides[data-ready]:focus-visible { mask-image: none; }
 .about-slides[data-panning] { scroll-snap-type: none; user-select: none; }
 .about-slides[data-dragging] { cursor: grabbing; }
 .about-slides[data-ready]::-webkit-scrollbar { display: none; }
@@ -196,9 +208,14 @@ a:hover { text-decoration-thickness: 2px; }
 
 .about-slide-body {
   transform-origin: 50% 40%;
-  transform: rotate(calc(var(--side, 0) * 4deg)) scale(calc(1 - var(--distance, 0) * .15));
-  opacity: calc(1 - var(--distance, 0) * .6);
+  transform: rotate(calc(var(--side, 0) * var(--preview-tilt, 4deg))) scale(calc(1 - var(--distance, 0) * .15));
+  opacity: var(--preview-opacity, 1);
 }
+
+.about-slides[data-ready] .about-slide { pointer-events: none; }
+.about-slides[data-ready] .about-slide-body { pointer-events: auto; }
+.about-slides[data-ready] [data-outer] .about-slide-body { pointer-events: none; }
+.about-slide[data-current] { z-index: 1; }
 
 .about-print {
   padding: clamp(.35rem, 1vw, .6rem);
@@ -223,6 +240,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .about-slide p { line-height: 1.45; }
+
+@media (max-width: 39rem) {
+  .about-slide h3 { margin-top: .75rem; font-size: clamp(1rem, 3.5vw, 1.5rem); }
+  .about-slide p { font-size: .8125rem; }
+}
 
 .about-controls:not([hidden]) {
   display: flex;
@@ -271,7 +293,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-slide-body { transform: none; }
+  .about-slide-body { --preview-tilt: 0deg; }
 }
 
 .writing { margin-top: 2rem; }

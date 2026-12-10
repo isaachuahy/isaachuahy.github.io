@@ -54,7 +54,7 @@ image:
           <img src="{{ slide.image | relative_url | escape }}"
             {% if slide.image_fit == 'contain' %}class="contain"{% endif %}
             {% if slide.image_small %}srcset="{{ slide.image_small | relative_url | escape }} 560w, {{ slide.image | relative_url | escape }} 800w"
-            sizes="(max-width: 339px) 224px, (max-width: 509px) 66vw, 336px"{% endif %}
+            sizes="(max-width: 65rem) 33vw, 336px"{% endif %}
             alt="{{ slide.alt | escape }}" loading="lazy" decoding="async" draggable="false">
         </div>
         {% endif %}
