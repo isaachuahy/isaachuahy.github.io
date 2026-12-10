@@ -27,6 +27,8 @@
   let drag = null;
   let wheelTimer = 0;
   let wheelLeft = 0;
+  let arrowTarget = null;
+  let arrowFrame = 0;
   let ignoreClick = false;
 
   function measure() {
@@ -79,7 +81,7 @@
   }
 
   function settle() {
-    if (drag || wheelTimer || Math.abs(progress() - nearest(progress())) * step > 1) return;
+    if (drag || wheelTimer || arrowTarget !== null || Math.abs(progress() - nearest(progress())) * step > 1) return;
     update();
     const index = leading.length + storyIndex();
     const wasPanning = track.hasAttribute('data-panning');
@@ -111,10 +113,16 @@
     wheelTimer = 0;
   }
 
+  function stopArrows() {
+    cancelAnimationFrame(arrowFrame);
+    arrowTarget = null;
+  }
+
   track.addEventListener('wheel', event => {
     if (drag || event.ctrlKey || !event.cancelable) return;
     if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
     event.preventDefault();
+    stopArrows();
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
     wheelLeft = (wheelTimer ? wheelLeft : track.scrollLeft) + event.deltaX * unit;
     stopWheel();
@@ -128,6 +136,7 @@
   track.addEventListener('pointerdown', event => {
     ignoreClick = false;
     if (!event.isPrimary || event.button !== 0) return;
+    stopArrows();
     stopWheel();
     const left = track.scrollLeft;
     const at = progress();
@@ -171,13 +180,29 @@
 
   function move(direction) {
     stopWheel();
-    // Choose the next centre from the displayed position, even during a reversal.
-    const midpoint = track.scrollLeft + track.clientWidth / 2;
-    const candidates = direction > 0 ? prints : [...prints].reverse();
-    const target = candidates.find(slide =>
-      direction * (slide.offsetLeft + slide.offsetWidth / 2 - midpoint) > 1
-    );
-    if (target) center(prints.indexOf(target), true);
+    if (arrowTarget !== null) {
+      arrowTarget += direction;
+      return;
+    }
+
+    // Count presses in slide units across laps. Only the rendered scroll position wraps.
+    let position = progress();
+    arrowTarget = direction > 0 ? Math.floor(position + 1 / step) + 1 : Math.ceil(position - 1 / step) - 1;
+    let lastTime = performance.now();
+    function advance(time) {
+      const remaining = arrowTarget - position;
+      if (reducedMotion.matches || Math.abs(remaining) * step < 1) {
+        panTo(origin + arrowTarget * step);
+        arrowTarget = null;
+        settle();
+        return;
+      }
+      position += remaining * (1 - Math.exp(-(time - lastTime) / 90));
+      lastTime = time;
+      panTo(origin + position * step);
+      arrowFrame = requestAnimationFrame(advance);
+    }
+    advance(lastTime);
   }
 
   previous.addEventListener('click', () => move(-1));
@@ -212,6 +237,7 @@
   window.addEventListener('hashchange', () => {
     const index = linkedSlide();
     if (index >= 0) {
+      stopArrows();
       stopWheel();
       track.removeAttribute('data-panning');
       center(leading.length + index);
