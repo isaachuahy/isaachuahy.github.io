@@ -177,7 +177,7 @@ a:hover { text-decoration-thickness: 2px; }
   scroll-snap-type: x mandatory;
 }
 
-.about-slides[data-ready] { scrollbar-width: none; cursor: grab; }
+.about-slides[data-ready] { scrollbar-width: none; cursor: grab; touch-action: pan-y pinch-zoom; }
 .about-slides[data-panning] { scroll-snap-type: none; user-select: none; }
 .about-slides[data-dragging] { cursor: grabbing; }
 .about-slides[data-ready]::-webkit-scrollbar { display: none; }

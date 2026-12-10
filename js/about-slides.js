@@ -25,6 +25,8 @@
   let step;
   const sides = [];
   let drag = null;
+  let wheelTimer = 0;
+  let wheelLeft = 0;
   let ignoreClick = false;
 
   function measure() {
@@ -69,7 +71,7 @@
   }
 
   function settle() {
-    if (drag || Math.abs(progress() - nearest(progress())) * step > 1) return;
+    if (drag || wheelTimer || Math.abs(progress() - nearest(progress())) * step > 1) return;
     update();
     const index = leading.length + storyIndex();
     const wasPanning = track.hasAttribute('data-panning');
@@ -80,34 +82,70 @@
     }
   }
 
+  function panTo(left) {
+    // Rebase by whole laps while input is still moving, preserving the fraction of a slide.
+    const cycle = step * slides.length;
+    const turns = Math.floor((left - origin - (leading.length - .5) * step) / cycle);
+    track.dataset.panning = '';
+    track.scrollLeft = left - turns * cycle;
+    if (turns) update();
+    return turns * cycle;
+  }
+
+  function snap(coast = 0) {
+    const target = nearest(progress() + coast);
+    if (Math.abs(progress() - target) * step <= 1) settle();
+    else center(target, true);
+  }
+
+  function stopWheel() {
+    clearTimeout(wheelTimer);
+    wheelTimer = 0;
+  }
+
+  track.addEventListener('wheel', event => {
+    if (drag || event.ctrlKey || !event.cancelable) return;
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (!horizontal && !event.shiftKey && !wheelTimer && !event.target.closest('.about-slide-body')) return;
+    const delta = horizontal ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
+    wheelLeft = (wheelTimer ? wheelLeft : track.scrollLeft) + delta * unit;
+    stopWheel();
+    wheelLeft -= panTo(wheelLeft);
+    wheelTimer = setTimeout(() => {
+      wheelTimer = 0;
+      snap();
+    }, 100);
+  }, { passive: false });
+
   track.addEventListener('pointerdown', event => {
     ignoreClick = false;
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0) return;
+    stopWheel();
     const left = track.scrollLeft;
     const at = progress();
     if (Math.abs(at - nearest(at)) * step > 1) {
       track.dataset.panning = '';
       track.scrollTo({ left, behavior: 'instant' });
     }
-    drag = { id: event.pointerId, start: event.clientX, left, x: event.clientX, time: event.timeStamp, speed: 0 };
+    drag = { id: event.pointerId, start: event.clientX, startY: event.clientY, left, x: event.clientX, time: event.timeStamp, speed: 0 };
     event.target.setPointerCapture(event.pointerId);
   });
 
   track.addEventListener('pointermove', event => {
     if (event.pointerId !== drag?.id) return;
     const delta = drag.start - event.clientX;
-    if (!track.hasAttribute('data-dragging') && Math.abs(delta) < 4) return;
-    track.dataset.panning = '';
+    if (!track.hasAttribute('data-dragging')) {
+      if (Math.abs(delta) < 4) return;
+      if (event.pointerType === 'touch' && Math.abs(event.clientY - drag.startY) > Math.abs(delta)) return;
+    }
     track.dataset.dragging = '';
     drag.speed = (drag.x - event.clientX) / Math.max(1, event.timeStamp - drag.time);
     drag.x = event.clientX;
     drag.time = event.timeStamp;
-    // Keep the pointer attached to the same spot on the photo as the strip wraps.
-    const left = drag.left + delta;
-    const cycle = step * slides.length;
-    const turns = Math.floor((left - origin - (leading.length - .5) * step) / cycle);
-    drag.left -= turns * cycle;
-    track.scrollLeft = left - turns * cycle;
+    drag.left -= panTo(drag.left + delta);
   });
 
   function release(event) {
@@ -119,18 +157,15 @@
     drag = null;
     if (!ignoreClick && !track.hasAttribute('data-panning')) return;
     track.removeAttribute('data-dragging');
-    const target = nearest(progress() + coast);
-    if (Math.abs(progress() - target) * step <= 1) {
-      settle();
-    } else {
-      center(target, true);
-    }
+    snap(coast);
   }
 
   track.addEventListener('pointerup', release);
+  track.addEventListener('pointercancel', release);
   track.addEventListener('lostpointercapture', release);
 
   function move(direction) {
+    stopWheel();
     // Choose the next centre from the displayed position, even during a reversal.
     const midpoint = track.scrollLeft + track.clientWidth / 2;
     const candidates = direction > 0 ? prints : [...prints].reverse();
@@ -171,7 +206,11 @@
   }
   window.addEventListener('hashchange', () => {
     const index = linkedSlide();
-    if (index >= 0) center(leading.length + index);
+    if (index >= 0) {
+      stopWheel();
+      track.removeAttribute('data-panning');
+      center(leading.length + index);
+    }
   });
 
   track.dataset.ready = '';
