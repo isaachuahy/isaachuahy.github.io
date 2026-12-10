@@ -105,13 +105,10 @@
 
   track.addEventListener('wheel', event => {
     if (drag || event.ctrlKey || !event.cancelable) return;
-    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-    if (!horizontal && !event.shiftKey && !wheelTimer && !event.target.closest('.about-slide-body')) return;
-    const delta = horizontal ? event.deltaX : event.deltaY;
-    if (!delta) return;
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
     event.preventDefault();
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
-    wheelLeft = (wheelTimer ? wheelLeft : track.scrollLeft) + delta * unit;
+    wheelLeft = (wheelTimer ? wheelLeft : track.scrollLeft) + event.deltaX * unit;
     stopWheel();
     wheelLeft -= panTo(wheelLeft);
     wheelTimer = setTimeout(() => {
