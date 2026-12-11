@@ -6,7 +6,7 @@
   {% seo %}
   {% feed_meta %}
   <link rel="icon" type="image/webp" sizes="64x64" href="{{ '/images/favicon-64.webp' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <header class="site-header reading">

@@ -181,10 +181,55 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .about-slides:not([data-ready]) {
-  --print-width: min(80%, 21rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  overflow: visible;
 }
 
-.about-slides:not([data-ready]) .about-slide p { font-size: 1rem; }
+.about-slides:not([data-ready]) > .about-slide { margin-inline: 0; }
+.story-links { display: none; }
+
+/* Hash links select the center story even when the interaction script is delayed or blocked. */
+@supports selector(:has(+ :target)) {
+  .about-slides:not([data-ready]) {
+    grid-template-columns: repeat(3, var(--print-width));
+    justify-content: center;
+  }
+
+  .about-slides:not([data-ready]) > .about-slide { display: none; grid-row: 1; }
+
+  .about-slides:not([data-ready], :has(> :target)) > :last-child,
+  .about-slides:not([data-ready]):has(> :first-child:target) > :last-child:not(:only-child),
+  .about-slides:not([data-ready]) > :has(+ :target) {
+    display: block;
+    grid-column: 1;
+    --side: -1;
+    --distance: 1;
+    --preview-opacity: .4;
+  }
+
+  .about-slides:not([data-ready], :has(> :target)) > :nth-child(2),
+  .about-slides:not([data-ready]):has(> :last-child:target) > :first-child:not(:only-child),
+  .about-slides:not([data-ready]) > :target + article {
+    display: block;
+    grid-column: 3;
+    --side: 1;
+    --distance: 1;
+    --preview-opacity: .4;
+  }
+
+  .about-slides:not([data-ready], :has(> :target)) > :first-child,
+  .about-slides:not([data-ready]) > article:target {
+    display: block;
+    grid-column: 2;
+    --side: 0;
+    --distance: 0;
+    --preview-opacity: 1;
+  }
+
+  .about-slides:not([data-ready], :has(> :target)) > :first-child .story-links,
+  .about-slides:not([data-ready]) > :target .story-links { display: flex; }
+}
 
 .about-slides[data-ready] {
   --edge-fade: clamp(1rem, 4%, 2.75rem);
@@ -252,13 +297,13 @@ a:hover { text-decoration-thickness: 2px; }
   .about-slide p { font-size: .8125rem; }
 }
 
-.about-controls:not([hidden]) {
-  display: flex;
+.about-controls:not([hidden]), .story-links {
   align-items: center;
   justify-content: center;
   gap: 1rem;
   margin-top: .75rem;
 }
+.about-controls:not([hidden]) { display: flex; }
 
 .visually-hidden {
   position: absolute;
@@ -268,7 +313,7 @@ a:hover { text-decoration-thickness: 2px; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.about-controls button {
+.about-controls button, .story-links a {
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid #a9a397;
@@ -279,8 +324,9 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: 1.15rem;
   cursor: pointer;
 }
+.story-links a { display: grid; place-items: center; text-decoration: none; }
 
-.about-controls button:is(:hover, :focus-visible) {
+.about-controls button:is(:hover, :focus-visible), .story-links a:is(:hover, :focus-visible) {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);

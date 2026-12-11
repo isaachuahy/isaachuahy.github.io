@@ -1,7 +1,23 @@
-(() => {
+(function initialize() {
   const track = document.querySelector('#about-slides');
-  // Leave the original stories readable if the stylesheet or scroll API is unavailable.
-  if (getComputedStyle(track).display !== 'flex' || typeof track.scrollTo !== 'function') return;
+  if (typeof track.scrollTo !== 'function') return;
+  if (!getComputedStyle(track).getPropertyValue('--print-width')) {
+    document.querySelector('link[rel="stylesheet"]').addEventListener('load', initialize, { once: true });
+    return;
+  }
+  if (!track.clientWidth) {
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(() => {
+        if (!track.clientWidth) return;
+        observer.disconnect();
+        initialize();
+      });
+      observer.observe(track);
+    } else {
+      window.addEventListener('resize', initialize, { once: true });
+    }
+    return;
+  }
   const controls = document.querySelector('.about-controls');
   const [previous, next] = controls.querySelectorAll('button');
   const status = controls.querySelector('[role="status"]');
