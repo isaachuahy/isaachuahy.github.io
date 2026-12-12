@@ -37,8 +37,8 @@
 
 - slug: tiktalk
   title: "TikTalk"
-  image: images/tiktalk-540.webp
-  image_alt: "Describe a small decision that changed your day. What did you choose, why did it matter, and what would you do differently now?"
+  image: images/tiktalk-random-speech-topics.png
+  image_alt: "Random speech topics. When does kindness become dishonesty?"
   hook: "A speaking drill that picks a prompt for you on an arcade reel."
   summary: "I built TikTalk around an arcade-style reel. Press Insert coin to spin the reel, then Stop to pick a topic. The prompt stays on screen while you speak."
   evidence:
