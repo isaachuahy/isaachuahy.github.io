@@ -1,6 +1,7 @@
 (function initialize() {
   const track = document.querySelector('#about-slides');
-  if (typeof track.scrollTo !== 'function') return;
+  const controls = document.querySelector('.about-controls');
+  if (!controls || typeof track.scrollTo !== 'function') return;
   if (!getComputedStyle(track).getPropertyValue('--print-width')) {
     document.querySelector('link[rel="stylesheet"]').addEventListener('load', initialize, { once: true });
     return;
@@ -18,7 +19,6 @@
     }
     return;
   }
-  const controls = document.querySelector('.about-controls');
   const [previous, next] = controls.querySelectorAll('button');
   const status = controls.querySelector('[role="status"]');
   const slides = Array.from(track.children);
@@ -30,6 +30,7 @@
     copy.removeAttribute('aria-labelledby');
     copy.querySelector('h3').removeAttribute('id');
     copy.setAttribute('aria-hidden', 'true');
+    for (const link of copy.querySelectorAll('a')) link.tabIndex = -1;
     return copy;
   }
 
@@ -174,27 +175,29 @@
   }, { passive: false });
 
   track.addEventListener('pointerdown', event => {
-    ignoreClick = false;
     if (!event.isPrimary || event.button !== 0) return;
+    ignoreClick = false;
     stopArrows();
     stopWheel();
+    // Touch uses the browser's scrolling and snap so vertical gestures can still scroll the page.
+    if (event.pointerType === 'touch') {
+      track.removeAttribute('data-panning');
+      return;
+    }
     const left = track.scrollLeft;
     const at = progress();
     if (Math.abs(at - nearest(at)) * step > 1) {
       track.dataset.panning = '';
       track.scrollTo({ left, behavior: 'instant' });
     }
-    drag = { id: event.pointerId, start: event.clientX, startY: event.clientY, left, x: event.clientX, time: event.timeStamp, speed: 0 };
+    drag = { id: event.pointerId, start: event.clientX, left, x: event.clientX, time: event.timeStamp, speed: 0 };
     event.target.setPointerCapture(event.pointerId);
   });
 
   track.addEventListener('pointermove', event => {
     if (event.pointerId !== drag?.id) return;
     const delta = drag.start - event.clientX;
-    if (!track.hasAttribute('data-dragging')) {
-      if (Math.abs(delta) < 4) return;
-      if (event.pointerType === 'touch' && Math.abs(event.clientY - drag.startY) > Math.abs(delta)) return;
-    }
+    if (!track.hasAttribute('data-dragging') && Math.abs(delta) < 4) return;
     track.dataset.dragging = '';
     drag.speed = (drag.x - event.clientX) / Math.max(1, event.timeStamp - drag.time);
     drag.x = event.clientX;
@@ -253,15 +256,16 @@
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
   track.addEventListener('click', event => {
-    if (ignoreClick) return;
+    if (ignoreClick && event.detail) {
+      event.preventDefault();
+      return;
+    }
+    if (event.target.closest('.about-print')) return;
     const index = prints.indexOf(event.target.closest('.about-slide'));
     if (index >= 0 && index !== current) center(index, true);
-  });
+  }, { capture: true });
 
-  track.addEventListener('scroll', () => {
-    update();
-    if (current < leading.length || current >= leading.length + slides.length) settle();
-  }, { passive: true });
+  track.addEventListener('scroll', update, { passive: true });
   if ('onscrollend' in track) {
     track.addEventListener('scrollend', settle);
   } else {
@@ -309,5 +313,43 @@
       }
       loadVisiblePhotos();
     }, { rootMargin: '400px 0px' }).observe(track);
+  }
+})();
+
+(() => {
+  const dialog = document.querySelector('#about-photo');
+  if (typeof dialog?.showModal !== 'function') return;
+
+  const track = document.querySelector('#about-slides');
+  const heading = dialog.querySelector('h2');
+  const description = dialog.querySelector('p');
+  const image = new Image();
+  dialog.querySelector('.about-photo-media').append(image);
+  let opener;
+
+  for (const link of track.querySelectorAll('.about-print')) link.setAttribute('aria-haspopup', 'dialog');
+
+  track.addEventListener('click', event => {
+    const link = event.target.closest('.about-print');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+
+    const slide = link.closest('.about-slide');
+    opener = slide.hasAttribute('aria-hidden') ? track : link;
+    heading.textContent = slide.querySelector('h3').textContent;
+    description.textContent = slide.querySelector('p').textContent;
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    dialog.showModal();
+  });
+
+  dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+
+  if (!('closedBy' in dialog)) {
+    let backdropPress = false;
+    dialog.addEventListener('pointerdown', event => { backdropPress = event.target === dialog; });
+    dialog.addEventListener('click', event => {
+      if (backdropPress && event.target === dialog) dialog.close();
+    });
   }
 })();
