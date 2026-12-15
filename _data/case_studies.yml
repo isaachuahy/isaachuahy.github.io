@@ -46,6 +46,17 @@
       url: https://tiktalk.isaachua.com
       text: "Try TikTalk"
 
+- slug: presenter
+  title: "Presenter"
+  image: images/presenter-cover.webp
+  image_alt: "Presenter Liquid Glass mockup showing Yuji Itadori in Circle, Rounded, and Cutout camera overlays"
+  hook: "A macOS menu bar app for recording your screen with a live camera overlay."
+  summary: "Presenter places a movable camera overlay over your work. Cutout mode removes the camera background on your Mac. Apple's Screenshot app records the screen and microphone into one movie."
+  evidence:
+    - label: Repository
+      url: https://github.com/isaachuahy/presenter-macos
+      text: "Presenter on GitHub"
+
 - slug: AdReady AI
   title: "AdReady AI"
   eyebrow: Completed project
