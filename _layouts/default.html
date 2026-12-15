@@ -9,14 +9,16 @@
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-  <header class="site-header reading">
-    <a href="{{ '/' | relative_url }}" class="site-name">{{ site.title | escape }}</a>
-    <nav aria-label="Main">
-      <a href="{{ '/#projects' | relative_url }}">Work</a>
-      <a href="{{ '/#about' | relative_url }}">About</a>
-      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Writing</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header class="site-header">
+    <div class="site-header-inner reading">
+      <a href="{{ '/' | relative_url }}" class="site-name">{{ site.title | escape }}</a>
+      <nav aria-label="Main">
+        <a href="{{ '/#projects' | relative_url }}">Work</a>
+        <a href="{{ '/#about' | relative_url }}">About</a>
+        <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
