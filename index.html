@@ -30,11 +30,28 @@ image:
 
 <section class="work" id="projects" aria-labelledby="work-title">
   <h2 class="section-title" id="work-title">Selected work</h2>
+  {% assign preview_count = 4 %}
+  {% assign more_count = site.data.case_studies | size | minus: preview_count %}
   <div class="project-grid">
-    {% for project in site.data.case_studies %}
+    {% for project in site.data.case_studies limit:preview_count %}
     {% include project-card.html project=project position=forloop.index %}
     {% endfor %}
   </div>
+  {% if more_count > 0 %}
+  <details class="project-expansion">
+    <summary class="project-expansion-control">
+      <span class="project-expansion-more">Show {{ more_count }} more project{% unless more_count == 1 %}s{% endunless %}</span>
+      <span class="project-expansion-less">Show fewer projects</span>
+    </summary>
+    <div class="project-grid">
+      {% for project in site.data.case_studies offset:preview_count %}
+      {% assign position = forloop.index | plus: preview_count %}
+      {% include project-card.html project=project position=position %}
+      {% endfor %}
+    </div>
+    <button class="project-expansion-control project-expansion-close" type="button" hidden>Show fewer projects</button>
+  </details>
+  {% endif %}
 </section>
 
 <section class="about reading" id="about" aria-labelledby="about-title">
