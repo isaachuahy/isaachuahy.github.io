@@ -50,14 +50,15 @@ image:
     <article class="about-slide" id="{{ slide_id }}" aria-labelledby="{{ slide_id }}-title">
       <div class="about-slide-body">
         {% if slide.image and slide.image != empty %}
-        <div class="about-print">
+        <a class="about-print" href="{{ slide.image | relative_url | escape }}" aria-label="View larger photo: {{ slide.title | escape }}" draggable="false">
           <img src="{{ slide.image | relative_url | escape }}"
             {% if slide.image_fit == 'contain' %}class="contain"{% endif %}
             {% if slide.image_widths %}{% assign stem = slide.image | remove: '.webp' | relative_url %}
             srcset="{% for width in slide.image_widths %}{{ stem | escape }}-{{ width }}.webp {{ width }}w, {% endfor %}{{ slide.image | relative_url | escape }} 800w"
             sizes="(min-width: 66rem) 320px, calc(34vw - 1.9rem)"{% endif %}
             alt="{{ slide.alt | escape }}" loading="lazy" decoding="async" draggable="false">
-        </div>
+          <span class="about-zoom" aria-hidden="true">&#x2922;</span>
+        </a>
         {% endif %}
         <h3 id="{{ slide_id }}-title">{{ slide.title | escape }}</h3>
         <p>{{ slide.description | escape }}</p>
@@ -81,8 +82,18 @@ image:
     <button type="button" aria-controls="about-slides" aria-label="Next slide">&rarr;</button>
     <span class="visually-hidden" role="status" aria-atomic="true"></span>
   </div>
-  <script defer src="{{ '/js/about-slides.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% endif %}
+  <dialog class="about-photo" id="about-photo" aria-labelledby="about-photo-title" aria-describedby="about-photo-description" closedby="any">
+    <div class="about-photo-heading">
+      <h2 id="about-photo-title"></h2>
+      <form method="dialog">
+        <button type="submit" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="about-photo-media"></div>
+    <p id="about-photo-description"></p>
+  </dialog>
+  <script defer src="{{ '/js/about-slides.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% endif %}
 </section>
 
