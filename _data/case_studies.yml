@@ -56,6 +56,9 @@
     - label: Repository
       url: https://github.com/isaachuahy/presenter-macos
       text: "Presenter on GitHub"
+    - label: Demo
+      url: https://x.com/notrikinero/status/2113347100000068052
+      text: "Watch the demo"
 
 - slug: AdReady AI
   title: "AdReady AI"
